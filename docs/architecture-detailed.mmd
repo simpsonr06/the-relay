@@ -1,0 +1,127 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#0b1426",
+    "primaryColor": "#13294b",
+    "primaryTextColor": "#f1f5f9",
+    "primaryBorderColor": "#22d3ee",
+    "lineColor": "#94a3b8",
+    "secondaryColor": "#11223d",
+    "tertiaryColor": "#0f1d33",
+    "fontFamily": "Segoe UI, Inter, system-ui, sans-serif",
+    "fontSize": "14px"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 32,
+    "rankSpacing": 46,
+    "padding": 16
+  }
+}}%%
+flowchart TD
+    subgraph Indexing["1. Offline PDF Indexing (Build-Time CLI)"]
+        direction LR
+        UserPDFs(["User PDF Directory"]):::ext
+        BuildCLI["build_index.py\npython -m src.retrieval.build_index"]:::blueNode
+        Extractor["PDFExtractor\nsrc/retrieval/extractor.py · PyMuPDF"]:::blueNode
+        Chunker["PageAwareChunker\nsrc/retrieval/chunker.py"]:::blueNode
+        Tokenizer["SimpleTokenizer\nsrc/retrieval/tokenizer.py"]:::blueNode
+        BuildIndexer["BM25Index.build()\nsrc/retrieval/indexer.py · rank-bm25"]:::blueNode
+        RetModels["Retrieval Models\nsrc/retrieval/models.py"]:::blueNode
+        IndexFile["Persisted BM25 Index JSON\ndata/processed/index_B.json"]:::blueNode
+
+        UserPDFs --> BuildCLI
+        BuildCLI -- "1. extract_document()" --> Extractor
+        BuildCLI -- "2. chunk_document()" --> Chunker
+        BuildCLI -- "3. build()" --> BuildIndexer
+        Extractor --> RetModels
+        Chunker --> RetModels
+        Chunker --> Tokenizer
+        BuildIndexer --> Tokenizer
+        BuildIndexer -- "save()" --> IndexFile
+    end
+
+    subgraph Runtime["2. Runtime Grounded QA Pipeline (src/pipeline & src/retrieval/tool.py)"]
+        direction LR
+        UserQuery(["Caller / User Query"]):::ext
+        Orchestrator["AgenticRAGPipeline\nsrc/pipeline/orchestrator.py · run / run_stream"]:::cyanNode
+        Stage1["Stage 1: QueryAnalyzer\nsrc/pipeline/analyzer.py"]:::cyanNode
+        Stage2["Stage 2: RetrievalTool\nsrc/retrieval/tool.py"]:::cyanNode
+        LoadedIndex["Loaded BM25Index\nin-memory search()"]:::cyanNode
+        Stage3["Stage 3: EvidenceAssessor\nsrc/pipeline/assessor.py"]:::cyanNode
+        Refusal["Local Refusal\n0 LLM tokens"]:::amberNode
+        Stage4Prompts["Stage 4a: Prompt Builders\nsrc/pipeline/prompts.py"]:::cyanNode
+        Stage5["Stage 5: CitationValidator\nsrc/pipeline/validator.py"]:::cyanNode
+        PipeResult["PipelineResult\nsrc/pipeline/models.py"]:::cyanNode
+
+        UserQuery --> Orchestrator
+        Orchestrator -- "1. analyze()" --> Stage1
+        Stage1 -- "primary / refined query" --> Stage2
+        Stage2 -- "search()" --> LoadedIndex
+        LoadedIndex -- "ranked chunks / search results" --> Stage2
+        Stage2 -- "RetrievalToolResult" --> Stage3
+        Stage3 -- "Insufficient + attempts < max\n(retry refined query)" --> Stage2
+        Stage3 -- "Insufficient (max attempts)" --> Refusal
+        Refusal --> PipeResult
+        Stage3 -- "Sufficient evidence" --> Orchestrator
+        Orchestrator -- "4a. build prompts" --> Stage4Prompts
+        Stage4Prompts -- "formatted messages" --> Orchestrator
+        Orchestrator -- "5. validate(response, retrieved evidence)" --> Stage5
+        Stage5 --> PipeResult
+    end
+
+    subgraph BottomRow[" "]
+        direction LR
+        subgraph Inference["3. Configuration & Live Inference (src/relay & src/providers)"]
+            direction LR
+            EnvFile(["Environment / .env"]):::ext
+            Config["RelayConfig / load_config\nsrc/relay/config.py · python-dotenv"]:::greenNode
+            GroqProv["GroqProvider (Default Live)\nsrc/providers/groq_client.py"]:::greenNode
+            Retry["RetryPolicy & Sanitizer\nsrc/providers/retry.py"]:::greenNode
+            ProvModels["LLMResponse / StreamChunk\nsrc/providers/models.py"]:::greenNode
+            GroqAPI(["Groq Cloud API"]):::ext
+
+            EnvFile --> Config
+            Config -- "supplies config" --> GroqProv
+            GroqProv --> Retry
+            GroqProv --> ProvModels
+            GroqProv --> GroqAPI
+        end
+
+        subgraph Simulation["4. Offline Testing & Serving Simulation (src/simulation)"]
+            direction LR
+            Runner["ConcurrencyBenchmarkRunner\nsrc/simulation/concurrency_runner.py"]:::amberNode
+            SimModels["Simulation Models\nsrc/simulation/models.py"]:::amberNode
+            FaultInj["Fault Injection Scenarios\nsrc/simulation/fault_injector.py"]:::amberNode
+            SimProv["SimulatedServingProvider (Optional Offline)\nsrc/simulation/mock_provider.py"]:::amberNode
+            Profiler["ResourceProfiler\nsrc/simulation/resource_profiler.py · psutil"]:::amberNode
+
+            Runner --> SimModels
+            FaultInj -- "configures faults" --> SimProv
+            SimProv --> Retry
+            SimProv --> ProvModels
+        end
+    end
+
+    IndexFile -. "BM25Index.load()" .-> LoadedIndex
+    GroqProv -- "default provider" --> Orchestrator
+    SimProv -. "injected optional provider" .-> Orchestrator
+    Orchestrator -- "4b. complete() / stream() (default)" --> GroqProv
+    GroqProv -- "LLMResponse / StreamChunk" --> Orchestrator
+    Orchestrator -. "4b. complete() / stream() (injected)" .-> SimProv
+    SimProv -. "simulated LLMResponse / StreamChunk" .-> Orchestrator
+    Runner -- "run_stream()" --> Orchestrator
+    FaultInj -- "run()" --> Orchestrator
+    Profiler -. "profiles BM25Index" .-> LoadedIndex
+
+    classDef ext fill:#16243d,stroke:#64748b,stroke-width:1.5px,color:#e2e8f0,font-weight:600;
+    classDef blueNode fill:#112645,stroke:#3b82f6,stroke-width:2px,color:#eff6ff,font-weight:600;
+    classDef cyanNode fill:#0d2c3e,stroke:#22d3ee,stroke-width:2px,color:#ecfeff,font-weight:600;
+    classDef greenNode fill:#0d2e2a,stroke:#10b981,stroke-width:2px,color:#ecfdf5,font-weight:600;
+    classDef amberNode fill:#2d2210,stroke:#f59e0b,stroke-width:2px,color:#fffbeb,font-weight:600;
+
+    style BottomRow fill:transparent,stroke:transparent
+    style Indexing fill:#0e1c33,stroke:#3b82f6,stroke-width:1.5px,color:#93c5fd
+    style Runtime fill:#0b2030,stroke:#22d3ee,stroke-width:2px,color:#67e8f9
+    style Inference fill:#0b2120,stroke:#10b981,stroke-width:1.5px,color:#6ee7b7
+    style Simulation fill:#1f1910,stroke:#f59e0b,stroke-width:1.5px,color:#fcd34d

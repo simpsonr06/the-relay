@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <style>
+      .font-sans { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; }
+      .title { font-size: 32px; font-weight: 700; fill: #f8fafc; letter-spacing: -0.3px; }
+      .subtitle { font-size: 16px; font-weight: 400; fill: #94a3b8; }
+      .layer-title { font-size: 15px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+      .node-title { font-size: 17px; font-weight: 700; fill: #f8fafc; }
+      .node-sub { font-size: 13px; font-weight: 500; fill: #cbd5e1; }
+      .edge-label { font-size: 13px; font-weight: 600; fill: #e2e8f0; }
+      .edge-label-amber { font-size: 13px; font-weight: 600; fill: #fcd34d; }
+      .edge-label-green { font-size: 13px; font-weight: 600; fill: #6ee7b7; }
+      .edge-label-blue { font-size: 13px; font-weight: 600; fill: #93c5fd; }
+      .badge-text { font-size: 13px; font-weight: 600; fill: #e2e8f0; }
+    </style>
+
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Deep Navy Background -->
+  <rect width="1920" height="1080" fill="#0b1426"/>
+
+  <!-- Subtle Technical Grid -->
+  <g stroke="#13223f" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="108" x2="1920" y2="108"/>
+    <line x1="0" y1="312" x2="1920" y2="312"/>
+    <line x1="0" y1="704" x2="1920" y2="704"/>
+  </g>
+
+  <!-- Header -->
+  <text x="56" y="54" class="font-sans title">The Relay — Grounded RAG &amp; Serving Architecture</text>
+  <text x="56" y="84" class="font-sans subtitle">Page-Aware BM25 Retrieval  ·  5-Stage Evidence-Gated Pipeline  ·  Live Groq Inference &amp; Offline Simulation</text>
+
+  <!-- ==================== LAYER 1: OFFLINE PDF INDEXING (TOP-LEFT) ==================== -->
+  <rect x="56" y="122" width="1144" height="168" rx="14" fill="#0e1c33" stroke="#3b82f6" stroke-width="2"/>
+  <text x="80" y="152" class="font-sans layer-title" fill="#93c5fd">1. Offline PDF Indexing (Build-Time CLI)</text>
+
+  <!-- User PDFs -->
+  <rect x="78" y="182" width="196" height="78" rx="39" fill="#16243d" stroke="#64748b" stroke-width="1.8"/>
+  <text x="176" y="216" text-anchor="middle" class="font-sans node-title">User PDFs</text>
+  <text x="176" y="238" text-anchor="middle" class="font-sans node-sub">--input-dir</text>
+
+  <!-- CLI Indexer -->
+  <rect x="334" y="176" width="380" height="90" rx="10" fill="#112645" stroke="#3b82f6" stroke-width="2"/>
+  <text x="524" y="210" text-anchor="middle" class="font-sans node-title">CLI Indexer (build_index.py)</text>
+  <text x="524" y="235" text-anchor="middle" class="font-mono node-sub">PDFExtractor · PageAwareChunker · BM25Index</text>
+
+  <!-- Persisted Index -->
+  <rect x="794" y="176" width="376" height="90" rx="10" fill="#112645" stroke="#3b82f6" stroke-width="2"/>
+  <text x="982" y="210" text-anchor="middle" class="font-sans node-title">Persisted BM25 Index JSON</text>
+  <text x="982" y="235" text-anchor="middle" class="font-mono node-sub">data/processed/index_B.json</text>
+
+  <!-- Layer 1 Arrows -->
+  <line x1="274" y1="221" x2="328" y2="221" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <line x1="714" y1="221" x2="788" y2="221" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="751" y="208" text-anchor="middle" class="font-sans edge-label-blue">save()</text>
+
+  <!-- ==================== ARCHITECTURAL GUARANTEES CARD (TOP-RIGHT) ==================== -->
+  <rect x="1228" y="122" width="636" height="168" rx="14" fill="#101d34" stroke="#334155" stroke-width="1.5"/>
+  <text x="1254" y="152" class="font-sans layer-title" fill="#cbd5e1">Runtime &amp; Provenance Guarantees</text>
+  <text x="1254" y="188" class="font-sans badge-text">•  1-indexed page provenance preserved from PDF extraction through validation</text>
+  <text x="1254" y="218" class="font-sans badge-text">•  Stage 3 deterministic evidence gate triggers local refusal (0 LLM tokens)</text>
+  <text x="1254" y="248" class="font-sans badge-text">•  Injectable provider interface: live GroqProvider or offline SimulatedServingProvider</text>
+  <text x="1254" y="274" class="font-sans node-sub">Source of truth: docs/ARCHITECTURE.md  ·  Python runtime verified</text>
+
+  <!-- ==================== LAYER 2: RUNTIME GROUNDED QA PIPELINE (CENTER DOMINANT) ==================== -->
+  <rect x="56" y="326" width="1808" height="356" rx="16" fill="#0b2030" stroke="#22d3ee" stroke-width="2.5"/>
+  <text x="80" y="358" class="font-sans layer-title" fill="#67e8f9">2. Runtime Grounded QA Pipeline (AgenticRAGPipeline  ·  orchestrator.py)</text>
+
+  <!-- User Query -->
+  <rect x="80" y="424" width="150" height="74" rx="37" fill="#16243d" stroke="#64748b" stroke-width="1.8"/>
+  <text x="155" y="466" text-anchor="middle" class="font-sans node-title">User Query</text>
+
+  <!-- Stage 1 -->
+  <rect x="268" y="410" width="210" height="102" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="373" y="446" text-anchor="middle" class="font-sans node-title">1. QueryAnalyzer</text>
+  <text x="373" y="471" text-anchor="middle" class="font-mono node-sub">analyzer.py</text>
+  <text x="373" y="492" text-anchor="middle" class="font-sans node-sub">keywords &amp; intent</text>
+
+  <!-- Stage 2 -->
+  <rect x="524" y="410" width="230" height="102" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="639" y="446" text-anchor="middle" class="font-sans node-title">2. RetrievalTool</text>
+  <text x="639" y="471" text-anchor="middle" class="font-mono node-sub">tool.py · BM25Index</text>
+  <text x="639" y="492" text-anchor="middle" class="font-sans node-sub">top-k search + rerank</text>
+
+  <!-- Stage 3 -->
+  <rect x="800" y="410" width="236" height="102" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="918" y="446" text-anchor="middle" class="font-sans node-title">3. EvidenceAssessor</text>
+  <text x="918" y="471" text-anchor="middle" class="font-mono node-sub">assessor.py</text>
+  <text x="918" y="492" text-anchor="middle" class="font-sans node-sub">score ≥ 12 · overlap ≥ 50%</text>
+
+  <!-- Local Refusal -->
+  <rect x="800" y="566" width="236" height="88" rx="10" fill="#2d2210" stroke="#f59e0b" stroke-width="2"/>
+  <text x="918" y="604" text-anchor="middle" class="font-sans node-title" fill="#fde68a">Local Refusal</text>
+  <text x="918" y="630" text-anchor="middle" class="font-sans node-sub">0 LLM tokens consumed</text>
+
+  <!-- Stage 4 -->
+  <rect x="1104" y="410" width="246" height="102" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="1227" y="446" text-anchor="middle" class="font-sans node-title">4. Prompt + LLM Call</text>
+  <text x="1227" y="471" text-anchor="middle" class="font-mono node-sub">prompts.py · provider</text>
+  <text x="1227" y="492" text-anchor="middle" class="font-sans node-sub">complete() / stream()</text>
+
+  <!-- Stage 5 -->
+  <rect x="1410" y="410" width="236" height="102" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="1528" y="446" text-anchor="middle" class="font-sans node-title">5. CitationValidator</text>
+  <text x="1528" y="471" text-anchor="middle" class="font-mono node-sub">validator.py</text>
+  <text x="1528" y="492" text-anchor="middle" class="font-sans node-sub">citations &amp; metrics</text>
+
+  <!-- PipelineResult -->
+  <rect x="1690" y="424" width="150" height="74" rx="37" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="1765" y="458" text-anchor="middle" class="font-sans node-title">PipelineResult</text>
+  <text x="1765" y="480" text-anchor="middle" class="font-mono node-sub">models.py</text>
+
+  <!-- Runtime Stage Arrows -->
+  <line x1="230" y1="461" x2="262" y2="461" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)"/>
+  <line x1="478" y1="461" x2="518" y2="461" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)"/>
+  <line x1="754" y1="461" x2="794" y2="461" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Retry Loop (Stage 3 -> Stage 2) -->
+  <path d="M 918 410 L 918 378 L 680 378 L 680 404" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-amber)"/>
+  <rect x="706" y="364" width="186" height="22" rx="4" fill="#0b2030"/>
+  <text x="799" y="380" text-anchor="middle" class="font-sans edge-label-amber">retry refined query (max 2)</text>
+
+  <!-- Sufficient -> Stage 4 -> Stage 5 -> Result -->
+  <line x1="1036" y1="461" x2="1098" y2="461" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)"/>
+  <text x="1067" y="448" text-anchor="middle" class="font-sans edge-label">sufficient</text>
+  <line x1="1350" y1="461" x2="1404" y2="461" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)"/>
+  <line x1="1646" y1="461" x2="1684" y2="461" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Insufficient -> Local Refusal -> PipelineResult -->
+  <line x1="918" y1="512" x2="918" y2="560" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <text x="972" y="542" text-anchor="middle" class="font-sans edge-label-amber">insufficient</text>
+  <path d="M 1036 610 L 1765 610 L 1765 504" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- ==================== PERSISTED INDEX -> STAGE 2 CONNECTOR ==================== -->
+  <path d="M 974 266 L 974 304 L 624 304 L 624 404" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-blue)"/>
+  <rect x="720" y="292" width="160" height="22" rx="4" fill="#0b1426"/>
+  <text x="800" y="308" text-anchor="middle" class="font-mono edge-label-blue">BM25Index.load()</text>
+
+  <!-- ==================== LAYER 4: OFFLINE TESTING & SIMULATION (BOTTOM-LEFT) ==================== -->
+  <rect x="56" y="724" width="820" height="304" rx="14" fill="#1f1910" stroke="#f59e0b" stroke-width="2"/>
+  <text x="80" y="756" class="font-sans layer-title" fill="#fcd34d">4. Offline Testing &amp; Serving Simulation (src/simulation)</text>
+
+  <!-- ConcurrencyRunner & FaultInjector -->
+  <rect x="86" y="810" width="320" height="106" rx="10" fill="#2d2210" stroke="#f59e0b" stroke-width="2"/>
+  <text x="246" y="846" text-anchor="middle" class="font-sans node-title">ConcurrencyRunner &amp; FaultInjector</text>
+  <text x="246" y="871" text-anchor="middle" class="font-mono node-sub">concurrency_runner.py · fault_injector.py</text>
+  <text x="246" y="894" text-anchor="middle" class="font-sans node-sub">bounded queue · HTTP 401/429 faults</text>
+
+  <!-- SimulatedServingProvider -->
+  <rect x="476" y="810" width="370" height="106" rx="10" fill="#2d2210" stroke="#f59e0b" stroke-width="2"/>
+  <text x="661" y="846" text-anchor="middle" class="font-sans node-title">SimulatedServingProvider</text>
+  <text x="661" y="871" text-anchor="middle" class="font-mono node-sub">mock_provider.py (Optional Offline)</text>
+  <text x="661" y="894" text-anchor="middle" class="font-sans node-sub">modeled TTFT · TPM/RPM · RetryPolicy</text>
+
+  <!-- ResourceProfiler note -->
+  <text x="86" y="968" class="font-sans node-sub" fill="#fde68a">•  ResourceProfiler (resource_profiler.py · psutil) benchmarks BM25Index build &amp; search overhead</text>
+  <text x="86" y="996" class="font-sans node-sub" fill="#fde68a">•  All simulation modules run offline with 0 live API calls</text>
+
+  <line x1="406" y1="863" x2="470" y2="863" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+
+  <!-- ==================== LAYER 3: CONFIGURATION & LIVE INFERENCE (BOTTOM-RIGHT) ==================== -->
+  <rect x="908" y="724" width="956" height="304" rx="14" fill="#0b2120" stroke="#10b981" stroke-width="2"/>
+  <text x="932" y="756" class="font-sans layer-title" fill="#6ee7b7">3. Configuration &amp; Live Inference (src/relay &amp; src/providers)</text>
+
+  <!-- .env -->
+  <rect x="932" y="826" width="144" height="74" rx="37" fill="#16243d" stroke="#64748b" stroke-width="1.8"/>
+  <text x="1004" y="859" text-anchor="middle" class="font-sans node-title">Env / .env</text>
+  <text x="1004" y="881" text-anchor="middle" class="font-mono node-sub">GROQ_API_KEY</text>
+
+  <!-- RelayConfig -->
+  <rect x="1126" y="810" width="210" height="106" rx="10" fill="#0d2e2a" stroke="#10b981" stroke-width="2"/>
+  <text x="1231" y="846" text-anchor="middle" class="font-sans node-title">RelayConfig</text>
+  <text x="1231" y="871" text-anchor="middle" class="font-mono node-sub">config.py</text>
+  <text x="1231" y="894" text-anchor="middle" class="font-sans node-sub">validates &amp; masks key</text>
+
+  <!-- GroqProvider -->
+  <rect x="1396" y="810" width="246" height="106" rx="10" fill="#0d2e2a" stroke="#10b981" stroke-width="2"/>
+  <text x="1519" y="846" text-anchor="middle" class="font-sans node-title">GroqProvider</text>
+  <text x="1519" y="871" text-anchor="middle" class="font-mono node-sub">groq_client.py (Default Live)</text>
+  <text x="1519" y="894" text-anchor="middle" class="font-sans node-sub">RetryPolicy &amp; backoff</text>
+
+  <!-- Groq API -->
+  <rect x="1692" y="826" width="148" height="74" rx="37" fill="#16243d" stroke="#10b981" stroke-width="1.8"/>
+  <text x="1766" y="860" text-anchor="middle" class="font-sans node-title">Groq API</text>
+  <text x="1766" y="881" text-anchor="middle" class="font-sans node-sub">external</text>
+
+  <!-- Layer 3 Arrows -->
+  <line x1="1076" y1="863" x2="1120" y2="863" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="1336" y1="863" x2="1390" y2="863" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="1642" y1="863" x2="1686" y2="863" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="1363" y="850" text-anchor="middle" class="font-sans edge-label-green">config</text>
+
+  <text x="932" y="968" class="font-sans node-sub" fill="#a7f3d0">•  RetryPolicy (retry.py) handles HTTP 429 Retry-After, timeouts, and exponential backoff; fails fast on HTTP 401</text>
+  <text x="932" y="996" class="font-sans node-sub" fill="#a7f3d0">•  Default model: llama-3.3-70b-versatile (configurable via GROQ_MODEL)</text>
+
+  <!-- ==================== CROSS-LAYER CONNECTORS (STAGE 4 <-> PROVIDERS) ==================== -->
+  <!-- ConcurrencyRunner -> Pipeline -->
+  <line x1="246" y1="810" x2="246" y2="688" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-amber)"/>
+  <text x="348" y="709" text-anchor="middle" class="font-sans edge-label-amber">drives run() / run_stream()</text>
+
+  <!-- Stage 4 <-> SimulatedServingProvider (injected offline) -->
+  <path d="M 1180 512 L 1180 704 L 640 704 L 640 804" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-amber)"/>
+  <path d="M 680 810 L 680 712 L 1208 712 L 1208 518" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-amber)"/>
+  <rect x="692" y="694" width="236" height="22" rx="4" fill="#0b1426"/>
+  <text x="810" y="710" text-anchor="middle" class="font-sans edge-label-amber">injected offline provider / response</text>
+
+  <!-- Stage 4 <-> GroqProvider (default live) -->
+  <path d="M 1264 512 L 1264 704 L 1498 704 L 1498 804" fill="none" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+  <path d="M 1538 810 L 1538 696 L 1292 696 L 1292 518" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <rect x="1318" y="690" width="206" height="22" rx="4" fill="#0b1426"/>
+  <text x="1421" y="706" text-anchor="middle" class="font-sans edge-label-green">default live / LLMResponse</text>
+</svg>

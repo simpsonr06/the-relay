@@ -26,14 +26,33 @@ build/
 data/
 papers/
 reports/
-docs/*
-!docs/ARCHITECTURE.md
-!docs/USAGE.md
-!docs/INDEXING.md
 logs/
 results.csv
 *.pdf
 *.log
+
+# Public documentation & approved visual assets
+docs/*
+!docs/ARCHITECTURE.md
+!docs/USAGE.md
+!docs/INDEXING.md
+!docs/architecture-overview.svg
+!docs/architecture-overview.png
+!docs/architecture-detailed.mmd
+!docs/architecture-detailed.svg
+!docs/architecture-detailed.png
+!docs/linkedin-carousel.pdf
+!docs/linkedin-cover.svg
+!docs/linkedin-cover.png
+!docs/linkedin-slide-02.svg
+!docs/linkedin-slide-02.png
+!docs/linkedin-slide-03.svg
+!docs/linkedin-slide-03.png
+!docs/linkedin-slide-04.svg
+!docs/linkedin-slide-04.png
+!docs/linkedin-slide-05.svg
+!docs/linkedin-slide-05.png
+!docs/linkedin_contact_sheet.png
 
 # Explicitly tracked templates & dependencies
 !requirements.txt

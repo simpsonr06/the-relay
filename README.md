@@ -63,6 +63,14 @@ User Query
 [5. CitationValidator] ──► Provenance & Metric Checks ──► PipelineResult
 ```
 
+### Architecture & Visual Documentation
+
+![The Relay Architecture Overview](docs/architecture-overview.png)
+
+- **Detailed Architecture Specification:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (verified layer descriptions and Mermaid source)
+- **Detailed Technical Diagram:** [docs/architecture-detailed.png](docs/architecture-detailed.png) ([SVG](docs/architecture-detailed.svg) · [Mermaid](docs/architecture-detailed.mmd))
+- **Executive Summary Carousel (5 Slides):** [docs/linkedin-carousel.pdf](docs/linkedin-carousel.pdf) ([Contact Sheet](docs/linkedin_contact_sheet.png))
+
 ---
 
 ## 5. Technology Stack
@@ -87,6 +95,12 @@ the-relay-public/
 ├── pytest.ini                      # Pytest configuration
 ├── requirements.txt                # Pinned Python dependencies
 ├── README.md                       # Project documentation
+├── docs/
+│   ├── ARCHITECTURE.md             # Verified system architecture and Mermaid specification
+│   ├── architecture-overview.png   # Executive 16:9 architecture diagram (PNG & SVG)
+│   ├── architecture-detailed.png   # Detailed technical architecture diagram (PNG, SVG & .mmd)
+│   ├── linkedin-carousel.pdf       # 5-slide 4:5 presentation overview PDF
+│   └── linkedin_contact_sheet.png  # Contact sheet of all 5 presentation slides
 ├── src/
 │   ├── experiments/
 │   │   └── retrieval_benchmark.py  # Multi-config retrieval experiment script (requires user corpus/dataset)

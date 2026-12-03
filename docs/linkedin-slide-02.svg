@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <style>
+      .font-sans { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; }
+      .eyebrow { font-size: 16px; font-weight: 700; fill: #22d3ee; letter-spacing: 3px; }
+      .slide-title { font-size: 56px; font-weight: 800; fill: #f8fafc; letter-spacing: -0.5px; }
+      .slide-sub { font-size: 22px; font-weight: 500; fill: #94a3b8; }
+      .layer-title { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+      .box-title { font-size: 19px; font-weight: 700; fill: #f8fafc; }
+      .box-sub { font-size: 14px; font-weight: 500; fill: #cbd5e1; }
+      .edge-lbl { font-size: 14px; font-weight: 600; }
+      .footer-text { font-size: 16px; font-weight: 600; fill: #64748b; }
+      .footer-url { font-size: 16px; font-weight: 700; fill: #22d3ee; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="1350" fill="#0b1426"/>
+  <g stroke="#13223f" stroke-width="1" opacity="0.55">
+    <line x1="96" y1="0" x2="96" y2="1350"/><line x1="540" y1="0" x2="540" y2="1350"/><line x1="984" y1="0" x2="984" y2="1350"/>
+    <line x1="0" y1="260" x2="1080" y2="260"/><line x1="0" y1="540" x2="1080" y2="540"/><line x1="0" y1="920" x2="1080" y2="920"/>
+  </g>
+  <rect x="0" y="0" width="540" height="8" fill="#22d3ee"/>
+  <rect x="540" y="0" width="340" height="8" fill="#3b82f6"/>
+  <rect x="880" y="0" width="200" height="8" fill="#10b981"/>
+
+  <text x="96" y="102" class="font-sans eyebrow">02 / 05  ·  SYSTEM ARCHITECTURE</text>
+  <text x="96" y="166" class="font-sans slide-title">Four Decoupled Layers</text>
+  <text x="96" y="206" class="font-sans slide-sub">Offline indexing, runtime QA, live inference, and offline simulation</text>
+
+  <!-- LAYER 1: OFFLINE PDF INDEXING -->
+  <rect x="96" y="246" width="888" height="164" rx="14" fill="#0e1c33" stroke="#3b82f6" stroke-width="2"/>
+  <text x="122" y="278" class="font-sans layer-title" fill="#93c5fd">1. Offline PDF Indexing (Build-Time CLI)</text>
+
+  <rect x="122" y="302" width="188" height="82" rx="10" fill="#112645" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="216" y="338" text-anchor="middle" class="font-sans box-title">User PDFs</text>
+  <text x="216" y="362" text-anchor="middle" class="font-mono box-sub">--input-dir</text>
+
+  <rect x="366" y="302" width="268" height="82" rx="10" fill="#112645" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="500" y="338" text-anchor="middle" class="font-sans box-title">build_index.py</text>
+  <text x="500" y="362" text-anchor="middle" class="font-sans box-sub">Extract · Chunk · Build BM25</text>
+
+  <rect x="690" y="302" width="268" height="82" rx="10" fill="#112645" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="824" y="338" text-anchor="middle" class="font-sans box-title">Persisted Index JSON</text>
+  <text x="824" y="362" text-anchor="middle" class="font-mono box-sub">data/processed/index_B.json</text>
+
+  <line x1="310" y1="343" x2="360" y2="343" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="634" y1="343" x2="684" y2="343" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Connector Layer 1 -> Layer 2 -->
+  <path d="M 824 384 L 824 434 L 404 434 L 404 514" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+  <rect x="524" y="422" width="166" height="22" rx="4" fill="#0b1426"/>
+  <text x="607" y="438" text-anchor="middle" class="font-mono edge-lbl" fill="#93c5fd">BM25Index.load()</text>
+
+  <!-- LAYER 2: RUNTIME GROUNDED QA PIPELINE -->
+  <rect x="96" y="458" width="888" height="398" rx="16" fill="#0b2030" stroke="#22d3ee" stroke-width="2.5"/>
+  <text x="122" y="492" class="font-sans layer-title" fill="#67e8f9">2. Runtime Grounded QA Pipeline</text>
+
+  <!-- Top Row inside Layer 2: S1 -> S2 -> S3 -->
+  <rect x="122" y="520" width="214" height="90" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="229" y="556" text-anchor="middle" class="font-sans box-title">1. QueryAnalyzer</text>
+  <text x="229" y="582" text-anchor="middle" class="font-sans box-sub">Keywords &amp; Intent</text>
+
+  <rect x="382" y="520" width="234" height="90" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="499" y="556" text-anchor="middle" class="font-sans box-title">2. RetrievalTool</text>
+  <text x="499" y="582" text-anchor="middle" class="font-sans box-sub">BM25 + Optional Rerank</text>
+
+  <rect x="662" y="520" width="296" height="90" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="810" y="556" text-anchor="middle" class="font-sans box-title">3. EvidenceAssessor</text>
+  <text x="810" y="582" text-anchor="middle" class="font-sans box-sub">Score ≥ 12 · Overlap ≥ 50%</text>
+
+  <line x1="336" y1="565" x2="376" y2="565" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <line x1="616" y1="565" x2="656" y2="565" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+
+  <!-- Retry loop -->
+  <path d="M 810 520 L 810 494 L 540 494 L 540 514" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+  <rect x="614" y="482" width="160" height="20" rx="4" fill="#0b2030"/>
+  <text x="694" y="497" text-anchor="middle" class="font-sans edge-lbl" fill="#fcd34d">retry refined query</text>
+
+  <!-- Bottom Row inside Layer 2: S4 -> S5 -> Result, plus Local Refusal -->
+  <rect x="122" y="676" width="234" height="90" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="239" y="712" text-anchor="middle" class="font-sans box-title">4. Prompt + LLM</text>
+  <text x="239" y="738" text-anchor="middle" class="font-sans box-sub">complete() / stream()</text>
+
+  <rect x="404" y="676" width="236" height="90" rx="10" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="522" y="712" text-anchor="middle" class="font-sans box-title">5. CitationValidator</text>
+  <text x="522" y="738" text-anchor="middle" class="font-sans box-sub">Page &amp; Metric Checks</text>
+
+  <rect x="692" y="676" width="266" height="90" rx="10" fill="#2d2210" stroke="#f59e0b" stroke-width="2"/>
+  <text x="825" y="712" text-anchor="middle" class="font-sans box-title" fill="#fde68a">Local Refusal</text>
+  <text x="825" y="738" text-anchor="middle" class="font-sans box-sub">0 LLM tokens consumed</text>
+
+  <rect x="404" y="786" width="236" height="50" rx="25" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="522" y="817" text-anchor="middle" class="font-sans box-title">PipelineResult</text>
+
+  <!-- Stage 3 -> Stage 4 & Refusal -->
+  <path d="M 740 610 L 740 644 L 239 644 L 239 670" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <text x="480" y="636" text-anchor="middle" class="font-sans edge-lbl" fill="#67e8f9">sufficient evidence</text>
+  <line x1="825" y1="610" x2="825" y2="670" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <text x="884" y="644" text-anchor="middle" class="font-sans edge-lbl" fill="#fcd34d">insufficient</text>
+  <line x1="356" y1="721" x2="398" y2="721" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <line x1="522" y1="766" x2="522" y2="780" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <path d="M 825 766 L 825 811 L 646 811" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- LAYER 3 (BOTTOM-LEFT) & LAYER 4 (BOTTOM-RIGHT) -->
+  <rect x="96" y="924" width="426" height="270" rx="14" fill="#0b2120" stroke="#10b981" stroke-width="2"/>
+  <text x="122" y="958" class="font-sans layer-title" fill="#6ee7b7">3. Config &amp; Live Inference</text>
+
+  <rect x="122" y="984" width="374" height="74" rx="10" fill="#0d2e2a" stroke="#10b981" stroke-width="1.8"/>
+  <text x="309" y="1016" text-anchor="middle" class="font-sans box-title">RelayConfig (.env / config.py)</text>
+  <text x="309" y="1040" text-anchor="middle" class="font-mono box-sub">GROQ_API_KEY · GROQ_MODEL</text>
+
+  <rect x="122" y="1090" width="374" height="80" rx="10" fill="#0d2e2a" stroke="#10b981" stroke-width="1.8"/>
+  <text x="309" y="1124" text-anchor="middle" class="font-sans box-title">GroqProvider → Groq Cloud API</text>
+  <text x="309" y="1148" text-anchor="middle" class="font-sans box-sub">Default live provider · RetryPolicy</text>
+
+  <line x1="309" y1="1058" x2="309" y2="1084" stroke="#10b981" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- LAYER 4: OFFLINE SIMULATION -->
+  <rect x="558" y="924" width="426" height="270" rx="14" fill="#1f1910" stroke="#f59e0b" stroke-width="2"/>
+  <text x="584" y="958" class="font-sans layer-title" fill="#fcd34d">4. Offline Testing &amp; Simulation</text>
+
+  <rect x="584" y="984" width="374" height="74" rx="10" fill="#2d2210" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="771" y="1016" text-anchor="middle" class="font-sans box-title">ConcurrencyRunner &amp; FaultInjector</text>
+  <text x="771" y="1040" text-anchor="middle" class="font-sans box-sub">Bounded queue · HTTP 401 / 429 tests</text>
+
+  <rect x="584" y="1090" width="374" height="80" rx="10" fill="#2d2210" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="771" y="1124" text-anchor="middle" class="font-sans box-title">SimulatedServingProvider</text>
+  <text x="771" y="1148" text-anchor="middle" class="font-sans box-sub">Optional offline provider · 0 API calls</text>
+
+  <line x1="771" y1="1058" x2="771" y2="1084" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- Cross-layer Provider Connections -->
+  <path d="M 190 766 L 190 918" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="190" y="892" text-anchor="middle" class="font-sans edge-lbl" fill="#6ee7b7">default live</text>
+  <path d="M 288 766 L 288 892 L 660 892 L 660 918" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-amber)"/>
+  <text x="480" y="882" text-anchor="middle" class="font-sans edge-lbl" fill="#fcd34d">injected offline</text>
+
+  <!-- Footer -->
+  <line x1="96" y1="1244" x2="984" y2="1244" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="96" y="1286" class="font-sans footer-text">THE RELAY  ·  SLIDE 02 / 05</text>
+  <text x="984" y="1286" text-anchor="end" class="font-mono footer-url">github.com/simpsonr06/the-relay</text>
+</svg>

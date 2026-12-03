@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <style>
+      .font-sans { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; }
+      .eyebrow { font-size: 16px; font-weight: 700; fill: #22d3ee; letter-spacing: 3px; }
+      .slide-title { font-size: 56px; font-weight: 800; fill: #f8fafc; letter-spacing: -0.5px; }
+      .slide-sub { font-size: 22px; font-weight: 500; fill: #94a3b8; }
+      .step-num { font-size: 15px; font-weight: 800; fill: #0b1426; }
+      .step-title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .step-file { font-size: 15px; font-weight: 600; fill: #93c5fd; }
+      .step-desc { font-size: 16px; font-weight: 500; fill: #cbd5e1; }
+      .card-hdr { font-size: 16px; font-weight: 700; fill: #67e8f9; letter-spacing: 1.5px; text-transform: uppercase; }
+      .card-body { font-size: 17px; font-weight: 500; fill: #e2e8f0; }
+      .footer-text { font-size: 16px; font-weight: 600; fill: #64748b; }
+      .footer-url { font-size: 16px; font-weight: 700; fill: #22d3ee; }
+    </style>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="1350" fill="#0b1426"/>
+  <g stroke="#13223f" stroke-width="1" opacity="0.55">
+    <line x1="96" y1="0" x2="96" y2="1350"/><line x1="540" y1="0" x2="540" y2="1350"/><line x1="984" y1="0" x2="984" y2="1350"/>
+    <line x1="0" y1="260" x2="1080" y2="260"/><line x1="0" y1="600" x2="1080" y2="600"/><line x1="0" y1="940" x2="1080" y2="940"/>
+  </g>
+  <rect x="0" y="0" width="540" height="8" fill="#22d3ee"/>
+  <rect x="540" y="0" width="340" height="8" fill="#3b82f6"/>
+  <rect x="880" y="0" width="200" height="8" fill="#10b981"/>
+
+  <text x="96" y="102" class="font-sans eyebrow">03 / 05  ·  RETRIEVAL WORKFLOW</text>
+  <text x="96" y="166" class="font-sans slide-title">Page-Aware Indexing &amp; Search</text>
+  <text x="96" y="206" class="font-sans slide-sub">Deterministic lexical retrieval preserving 1-indexed page provenance</text>
+
+  <!-- 6-step vertical pipeline -->
+  <!-- Step 1 -->
+  <rect x="96" y="252" width="888" height="84" rx="12" fill="#112645" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="144" cy="294" r="18" fill="#3b82f6"/>
+  <text x="144" y="300" text-anchor="middle" class="font-sans step-num">1</text>
+  <text x="184" y="288" class="font-sans step-title">PDF Documents</text>
+  <text x="184" y="314" class="font-sans step-desc">User-provided directory via --input-dir (with optional --recursive)</text>
+
+  <line x1="540" y1="336" x2="540" y2="362" stroke="#3b82f6" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 2 -->
+  <rect x="96" y="368" width="888" height="84" rx="12" fill="#112645" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="144" cy="410" r="18" fill="#3b82f6"/>
+  <text x="144" y="416" text-anchor="middle" class="font-sans step-num">2</text>
+  <text x="184" y="404" class="font-sans step-title">PDFExtractor</text>
+  <text x="366" y="404" class="font-mono step-file">src/retrieval/extractor.py · PyMuPDF</text>
+  <text x="184" y="430" class="font-sans step-desc">Extracts normalized per-page text and records char/word counts</text>
+
+  <line x1="540" y1="452" x2="540" y2="478" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arr-cyan)"/>
+
+  <!-- Step 3 -->
+  <rect x="96" y="484" width="888" height="84" rx="12" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="144" cy="526" r="18" fill="#22d3ee"/>
+  <text x="144" y="532" text-anchor="middle" class="font-sans step-num">3</text>
+  <text x="184" y="520" class="font-sans step-title">PageAwareChunker</text>
+  <text x="412" y="520" class="font-mono step-file">src/retrieval/chunker.py</text>
+  <text x="184" y="546" class="font-sans step-desc">Token-bounded chunks (default 512 / 64 overlap) keeping start &amp; end pages</text>
+
+  <line x1="540" y1="568" x2="540" y2="594" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arr-cyan)"/>
+
+  <!-- Step 4 -->
+  <rect x="96" y="600" width="888" height="84" rx="12" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="144" cy="642" r="18" fill="#22d3ee"/>
+  <text x="144" y="648" text-anchor="middle" class="font-sans step-num">4</text>
+  <text x="184" y="636" class="font-sans step-title">SimpleTokenizer</text>
+  <text x="386" y="636" class="font-mono step-file">src/retrieval/tokenizer.py</text>
+  <text x="184" y="662" class="font-sans step-desc">Produces token spans for chunking and normalized terms for BM25 scoring</text>
+
+  <line x1="540" y1="684" x2="540" y2="710" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arr-cyan)"/>
+
+  <!-- Step 5 -->
+  <rect x="96" y="716" width="888" height="84" rx="12" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="144" cy="758" r="18" fill="#22d3ee"/>
+  <text x="144" y="764" text-anchor="middle" class="font-sans step-num">5</text>
+  <text x="184" y="752" class="font-sans step-title">BM25Index</text>
+  <text x="346" y="752" class="font-mono step-file">src/retrieval/indexer.py · rank-bm25</text>
+  <text x="184" y="778" class="font-sans step-desc">Deterministic ranking, JSON save()/load(), Lucene IDF fallback for N &lt; 3</text>
+
+  <line x1="540" y1="800" x2="540" y2="826" stroke="#10b981" stroke-width="2.4" marker-end="url(#arr-green)"/>
+
+  <!-- Step 6 -->
+  <rect x="96" y="832" width="888" height="84" rx="12" fill="#0d2e2a" stroke="#10b981" stroke-width="2"/>
+  <circle cx="144" cy="874" r="18" fill="#10b981"/>
+  <text x="144" y="880" text-anchor="middle" class="font-sans step-num">6</text>
+  <text x="184" y="868" class="font-sans step-title">RetrievalTool</text>
+  <text x="366" y="868" class="font-mono step-file">src/retrieval/tool.py</text>
+  <text x="184" y="894" class="font-sans step-desc">Top-k search, optional bigram/proximity rerank, structured provenance blocks</text>
+
+  <!-- Concise Explanation Card -->
+  <rect x="96" y="952" width="888" height="244" rx="14" fill="#0e1c33" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="132" y="996" class="font-sans card-hdr">WHY THIS DESIGN MATTERS</text>
+  <text x="132" y="1044" class="font-sans card-body">•  Page-Aware Chunking: Reconstructs exact character slices per page so</text>
+  <text x="156" y="1074" class="font-sans card-body">citations remain traceable even when chunks span page boundaries.</text>
+  <text x="132" y="1124" class="font-sans card-body">•  Deterministic BM25 Retrieval: Requires zero embedding models or GPU,</text>
+  <text x="156" y="1154" class="font-sans card-body">runs reproducibly from disk JSON or in-memory indexes, and ties break cleanly.</text>
+
+  <!-- Footer -->
+  <line x1="96" y1="1244" x2="984" y2="1244" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="96" y="1286" class="font-sans footer-text">THE RELAY  ·  SLIDE 03 / 05</text>
+  <text x="984" y="1286" text-anchor="end" class="font-mono footer-url">github.com/simpsonr06/the-relay</text>
+</svg>

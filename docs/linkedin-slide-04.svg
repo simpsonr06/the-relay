@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <style>
+      .font-sans { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; }
+      .eyebrow { font-size: 16px; font-weight: 700; fill: #22d3ee; letter-spacing: 3px; }
+      .slide-title { font-size: 54px; font-weight: 800; fill: #f8fafc; letter-spacing: -0.5px; }
+      .slide-sub { font-size: 22px; font-weight: 500; fill: #94a3b8; }
+      .card-tag { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+      .card-title { font-size: 24px; font-weight: 700; fill: #f8fafc; }
+      .card-file { font-size: 14px; font-weight: 600; fill: #94a3b8; }
+      .card-body { font-size: 17px; font-weight: 500; fill: #cbd5e1; }
+      .card-why { font-size: 16px; font-weight: 600; fill: #e2e8f0; }
+      .footer-text { font-size: 16px; font-weight: 600; fill: #64748b; }
+      .footer-url { font-size: 16px; font-weight: 700; fill: #22d3ee; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1350" fill="#0b1426"/>
+  <g stroke="#13223f" stroke-width="1" opacity="0.55">
+    <line x1="96" y1="0" x2="96" y2="1350"/><line x1="540" y1="0" x2="540" y2="1350"/><line x1="984" y1="0" x2="984" y2="1350"/>
+    <line x1="0" y1="260" x2="1080" y2="260"/><line x1="0" y1="580" x2="1080" y2="580"/><line x1="0" y1="900" x2="1080" y2="900"/>
+  </g>
+  <rect x="0" y="0" width="540" height="8" fill="#22d3ee"/>
+  <rect x="540" y="0" width="340" height="8" fill="#3b82f6"/>
+  <rect x="880" y="0" width="200" height="8" fill="#10b981"/>
+
+  <text x="96" y="102" class="font-sans eyebrow">04 / 05  ·  ENGINEERING DECISIONS</text>
+  <text x="96" y="166" class="font-sans slide-title">Grounding &amp; Resilience</text>
+  <text x="96" y="206" class="font-sans slide-sub">Six mechanisms preventing ungrounded answers and brittle failures</text>
+
+  <!-- Row 1 -->
+  <!-- Card 1 -->
+  <rect x="96" y="256" width="426" height="284" rx="14" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="124" y="294" class="font-sans card-tag" fill="#67e8f9">STAGE 3 GATE</text>
+  <text x="124" y="330" class="font-sans card-title">Evidence Sufficiency</text>
+  <text x="124" y="356" class="font-mono card-file">src/pipeline/assessor.py</text>
+  <text x="124" y="400" class="font-sans card-body">Checks retrieval count, BM25 score</text>
+  <text x="124" y="426" class="font-sans card-body">(≥ 12.0), and keyword overlap (≥ 50%).</text>
+  <text x="124" y="476" class="font-sans card-why" fill="#67e8f9">Why: Stops weak evidence from</text>
+  <text x="124" y="502" class="font-sans card-why" fill="#67e8f9">reaching LLM generation.</text>
+
+  <!-- Card 2 -->
+  <rect x="558" y="256" width="426" height="284" rx="14" fill="#0d2c3e" stroke="#22d3ee" stroke-width="2"/>
+  <text x="586" y="294" class="font-sans card-tag" fill="#67e8f9">BOUNDED RECOVERY</text>
+  <text x="586" y="330" class="font-sans card-title">Refined-Query Retry</text>
+  <text x="586" y="356" class="font-mono card-file">src/pipeline/orchestrator.py</text>
+  <text x="586" y="400" class="font-sans card-body">Retries Stage 2 up to max 2 attempts</text>
+  <text x="586" y="426" class="font-sans card-body">using extracted domain keywords.</text>
+  <text x="586" y="476" class="font-sans card-why" fill="#67e8f9">Why: Recovers phrased misses</text>
+  <text x="586" y="502" class="font-sans card-why" fill="#67e8f9">without unbounded query loops.</text>
+
+  <!-- Row 2 -->
+  <!-- Card 3 -->
+  <rect x="96" y="574" width="426" height="284" rx="14" fill="#2d2210" stroke="#f59e0b" stroke-width="2"/>
+  <text x="124" y="612" class="font-sans card-tag" fill="#fcd34d">FAIL-CLOSED SAFETY</text>
+  <text x="124" y="648" class="font-sans card-title">Local Refusal (0 Tokens)</text>
+  <text x="124" y="674" class="font-mono card-file">src/pipeline/orchestrator.py</text>
+  <text x="124" y="718" class="font-sans card-body">Returns a deterministic refusal when</text>
+  <text x="124" y="744" class="font-sans card-body">evidence remains insufficient.</text>
+  <text x="124" y="794" class="font-sans card-why" fill="#fcd34d">Why: Avoids parametric guessing</text>
+  <text x="124" y="820" class="font-sans card-why" fill="#fcd34d">and saves API token budget.</text>
+
+  <!-- Card 4 -->
+  <rect x="558" y="574" width="426" height="284" rx="14" fill="#0d2e2a" stroke="#10b981" stroke-width="2"/>
+  <text x="586" y="612" class="font-sans card-tag" fill="#6ee7b7">STAGE 5 VERIFICATION</text>
+  <text x="586" y="648" class="font-sans card-title">Citation Validation</text>
+  <text x="586" y="674" class="font-mono card-file">src/pipeline/validator.py</text>
+  <text x="586" y="718" class="font-sans card-body">Verifies [Title, Page X] tags, page</text>
+  <text x="586" y="744" class="font-sans card-body">spans, and metrics against chunks.</text>
+  <text x="586" y="794" class="font-sans card-why" fill="#6ee7b7">Why: Flags fabricated page numbers</text>
+  <text x="586" y="820" class="font-sans card-why" fill="#6ee7b7">or unsupported numerical claims.</text>
+
+  <!-- Row 3 -->
+  <!-- Card 5 -->
+  <rect x="96" y="892" width="426" height="284" rx="14" fill="#0d2e2a" stroke="#10b981" stroke-width="2"/>
+  <text x="124" y="930" class="font-sans card-tag" fill="#6ee7b7">PROVIDER RESILIENCE</text>
+  <text x="124" y="966" class="font-sans card-title">Groq Retry Policy</text>
+  <text x="124" y="992" class="font-mono card-file">src/providers/retry.py</text>
+  <text x="124" y="1036" class="font-sans card-body">Parses Retry-After on HTTP 429,</text>
+  <text x="124" y="1062" class="font-sans card-body">fails fast on 401, masks API keys.</text>
+  <text x="124" y="1112" class="font-sans card-why" fill="#6ee7b7">Why: Keeps retries observable</text>
+  <text x="124" y="1138" class="font-sans card-why" fill="#6ee7b7">and prevents secret leakage.</text>
+
+  <!-- Card 6 -->
+  <rect x="558" y="892" width="426" height="284" rx="14" fill="#2d2210" stroke="#f59e0b" stroke-width="2"/>
+  <text x="586" y="930" class="font-sans card-tag" fill="#fcd34d">OFFLINE HARNESS</text>
+  <text x="586" y="966" class="font-sans card-title">Simulation &amp; Faults</text>
+  <text x="586" y="992" class="font-mono card-file">src/simulation/</text>
+  <text x="586" y="1036" class="font-sans card-body">Models TTFT, TPM/RPM budgets,</text>
+  <text x="586" y="1062" class="font-sans card-body">and injects 401/429/timeout faults.</text>
+  <text x="586" y="1112" class="font-sans card-why" fill="#fcd34d">Why: Enables deterministic testing</text>
+  <text x="586" y="1138" class="font-sans card-why" fill="#fcd34d">with zero live API calls.</text>
+
+  <!-- Footer -->
+  <line x1="96" y1="1244" x2="984" y2="1244" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="96" y="1286" class="font-sans footer-text">THE RELAY  ·  SLIDE 04 / 05</text>
+  <text x="984" y="1286" text-anchor="end" class="font-mono footer-url">github.com/simpsonr06/the-relay</text>
+</svg>

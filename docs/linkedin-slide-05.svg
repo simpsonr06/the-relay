@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <style>
+      .font-sans { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; }
+      .eyebrow { font-size: 16px; font-weight: 700; fill: #22d3ee; letter-spacing: 3px; }
+      .slide-title { font-size: 56px; font-weight: 800; fill: #f8fafc; letter-spacing: -0.5px; }
+      .slide-sub { font-size: 22px; font-weight: 500; fill: #94a3b8; }
+      .sec-hdr { font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+      .tech-name { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .tech-desc { font-size: 16px; font-weight: 500; fill: #cbd5e1; }
+      .test-big { font-size: 40px; font-weight: 800; fill: #6ee7b7; }
+      .test-sub { font-size: 18px; font-weight: 500; fill: #d1fae5; }
+      .cta-title { font-size: 26px; font-weight: 700; fill: #f8fafc; }
+      .cta-body { font-size: 19px; font-weight: 500; fill: #cbd5e1; }
+      .cta-url { font-size: 26px; font-weight: 700; fill: #22d3ee; }
+      .footer-text { font-size: 16px; font-weight: 600; fill: #64748b; }
+      .footer-url { font-size: 16px; font-weight: 700; fill: #22d3ee; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="1350" fill="#0b1426"/>
+  <g stroke="#13223f" stroke-width="1" opacity="0.55">
+    <line x1="96" y1="0" x2="96" y2="1350"/><line x1="540" y1="0" x2="540" y2="1350"/><line x1="984" y1="0" x2="984" y2="1350"/>
+    <line x1="0" y1="260" x2="1080" y2="260"/><line x1="0" y1="620" x2="1080" y2="620"/><line x1="0" y1="980" x2="1080" y2="980"/>
+  </g>
+  <rect x="0" y="0" width="540" height="8" fill="#22d3ee"/>
+  <rect x="540" y="0" width="340" height="8" fill="#3b82f6"/>
+  <rect x="880" y="0" width="200" height="8" fill="#10b981"/>
+
+  <text x="96" y="102" class="font-sans eyebrow">05 / 05  ·  OPEN-SOURCE RELEASE</text>
+  <text x="96" y="166" class="font-sans slide-title">Explore &amp; Contribute</text>
+  <text x="96" y="206" class="font-sans slide-sub">Independently testable public repository with synthetic fixtures</text>
+
+  <!-- Tech Stack Card -->
+  <rect x="96" y="256" width="888" height="420" rx="16" fill="#0e1c33" stroke="#3b82f6" stroke-width="2"/>
+  <text x="132" y="298" class="font-sans sec-hdr" fill="#93c5fd">CORE STACK</text>
+
+  <rect x="132" y="324" width="816" height="56" rx="10" fill="#112645"/>
+  <text x="156" y="360" class="font-sans tech-name">Python</text>
+  <text x="380" y="360" class="font-sans tech-desc">Verified runtime (3.14.3) · async orchestration &amp; CLI indexing</text>
+
+  <rect x="132" y="392" width="816" height="56" rx="10" fill="#112645"/>
+  <text x="156" y="428" class="font-sans tech-name">BM25 / rank-bm25</text>
+  <text x="380" y="428" class="font-sans tech-desc">Deterministic lexical retrieval + Lucene IDF fallback for N &lt; 3</text>
+
+  <rect x="132" y="460" width="816" height="56" rx="10" fill="#112645"/>
+  <text x="156" y="496" class="font-sans tech-name">PyMuPDF</text>
+  <text x="380" y="496" class="font-sans tech-desc">Page-aware PDF text extraction preserving 1-indexed provenance</text>
+
+  <rect x="132" y="528" width="816" height="56" rx="10" fill="#112645"/>
+  <text x="156" y="564" class="font-sans tech-name">Pydantic</text>
+  <text x="380" y="564" class="font-sans tech-desc">Typed contracts for chunks, telemetry, citations, and results</text>
+
+  <rect x="132" y="596" width="816" height="56" rx="10" fill="#112645"/>
+  <text x="156" y="632" class="font-sans tech-name">Groq API</text>
+  <text x="380" y="632" class="font-sans tech-desc">Async/sync live inference with Retry-After backoff &amp; key masking</text>
+
+  <!-- Verification Card -->
+  <rect x="96" y="712" width="888" height="164" rx="16" fill="#0b2120" stroke="#10b981" stroke-width="2.2"/>
+  <text x="132" y="754" class="font-sans sec-hdr" fill="#6ee7b7">VERIFIED TEST SUITE</text>
+  <text x="132" y="810" class="font-sans test-big">55 Automated Tests Passed</text>
+  <text x="132" y="846" class="font-mono test-sub">python -m pytest -q  ·  0 failed  ·  0 skipped  ·  offline synthetic fixtures</text>
+
+  <!-- CTA & GitHub Card -->
+  <rect x="96" y="912" width="888" height="270" rx="16" fill="#0b2030" stroke="#22d3ee" stroke-width="2.2"/>
+  <text x="132" y="958" class="font-sans sec-hdr" fill="#67e8f9">GET INVOLVED</text>
+  <text x="132" y="1008" class="font-sans cta-title">Feedback &amp; Contributions Welcome</text>
+  <text x="132" y="1048" class="font-sans cta-body">Clone the repository, index your own PDFs with build_index.py,</text>
+  <text x="132" y="1078" class="font-sans cta-body">and open issues or pull requests for improvements and extensions.</text>
+
+  <rect x="132" y="1106" width="520" height="52" rx="10" fill="#13294b" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="156" y="1140" class="font-mono cta-url">github.com/simpsonr06/the-relay</text>
+
+  <!-- Footer -->
+  <line x1="96" y1="1244" x2="984" y2="1244" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="96" y="1286" class="font-sans footer-text">THE RELAY  ·  SLIDE 05 / 05</text>
+  <text x="984" y="1286" text-anchor="end" class="font-mono footer-url">github.com/simpsonr06/the-relay</text>
+</svg>
