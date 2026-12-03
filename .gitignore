@@ -1,0 +1,40 @@
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Private assessment artifacts, datasets, papers & generated results
+data/
+papers/
+reports/
+docs/*
+!docs/ARCHITECTURE.md
+!docs/USAGE.md
+!docs/INDEXING.md
+logs/
+results.csv
+*.pdf
+*.log
+
+# Explicitly tracked templates & dependencies
+!requirements.txt
+
